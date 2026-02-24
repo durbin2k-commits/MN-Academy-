@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MN Academy - Professional Education Management System</title>
+    
+    <!-- Professional Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <!-- Calendar -->
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-circle circle-1"></div>
+        <div class="gradient-circle circle-2"></div>
+        <div class="gradient-circle circle-3"></div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-wrapper">
+                <!-- Brand Side -->
+                <div class="brand-side">
+                    <div class="brand-content">
+                        <div class="brand-logo">
+                            <i class='bx bxs-graduation'></i>
+                        </div>
+                        <h1 class="brand-title">MN Academy</h1>
+                        <p class="brand-subtitle">Professional Education Management System</p>
+                        
+                        <div class="brand-features">
+                            <div class="feature-item">
+                                <i class='bx bx-check-circle'></i>
+                                <span>Student Management</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class='bx bx-check-circle'></i>
+                                <span>Interactive Calendar</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class='bx bx-check-circle'></i>
+                                <span>Video Library</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class='bx bx-check-circle'></i>
+                                <span>Real-time Messaging</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Login Side -->
+                <div class="login-side">
+                    <div class="login-header">
+                        <h2>Welcome Back!</h2>
+                        <p>Please login to continue</p>
+                    </div>
+
+                    <!-- Login Tabs -->
+                    <div class="login-tabs">
+                        <button class="tab-btn active" onclick="switchTab('student')">
+                            <i class='bx bx-user'></i>
+                            Student Access
+                        </button>
+                        <button class="tab-btn" onclick="switchTab('admin')">
+                            <i class='bx bx-user-circle'></i>
+                            Admin Access
+                        </button>
+                    </div>
+
+                    <!-- Student Login Form -->
+                    <form id="studentLoginForm" class="login-form active" onsubmit="handleStudentLogin(event)">
+                        <div class="input-group">
+                            <i class='bx bx-link-alt'></i>
+                            <input type="text" id="accessLink" placeholder="Enter your access link" required>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <button type="submit" class="login-btn">
+                            <span>Access Portal</span>
+                            <i class='bx bx-right-arrow-alt'></i>
+                        </button>
+                    </form>
+
+                    <!-- Admin Login Form -->
+                    <form id="adminLoginForm" class="login-form" onsubmit="handleAdminLogin(event)">
+                        <div class="input-group">
+                            <i class='bx bx-user'></i>
+                            <input type="text" id="adminUsername" placeholder="Username" required>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <div class="input-group">
+                            <i class='bx bx-lock-alt'></i>
+                            <input type="password" id="adminPassword" placeholder="Password" required>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <button type="submit" class="login-btn">
+                            <span>Login as Admin</span>
+                            <i class='bx bx-right-arrow-alt'></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page">
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo-wrapper">
+                        <i class='bx bxs-graduation'></i>
+                    </div>
+                    <div class="logo-text">
+                        <h3>MN Academy</h3>
+                        <p>Admin Panel</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-menu">
+                    <div class="menu-group">
+                        <p class="menu-label">MAIN</p>
+                        <ul>
+                            <li class="active" onclick="showAdminSection('students')">
+                                <i class='bx bx-group'></i>
+                                <span>Students</span>
+                                <span class="menu-badge" id="studentCount">0</span>
+                            </li>
+                            <li onclick="showAdminSection('addStudent')">
+                                <i class='bx bx-user-plus'></i>
+                                <span>Add Student</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-group">
+                        <p class="menu-label">MANAGEMENT</p>
+                        <ul>
+                            <li onclick="showAdminSection('calendar')">
+                                <i class='bx bx-calendar'></i>
+                                <span>Calendar</span>
+                            </li>
+                            <li onclick="showAdminSection('videos')">
+                                <i class='bx bx-video'></i>
+                                <span>Video Library</span>
+                            </li>
+                            <li onclick="showAdminSection('messages')">
+                                <i class='bx bx-message'></i>
+                                <span>Messages</span>
+                            </li>
+                            <li onclick="showAdminSection('commonServer')">
+                                <i class='bx bx-server'></i>
+                                <span>Common Server</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-group">
+                        <ul>
+                            <li onclick="logout()" class="logout-item">
+                                <i class='bx bx-log-out'></i>
+                                <span>Logout</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="admin-profile">
+                        <div class="admin-avatar">
+                            <i class='bx bx-user-circle'></i>
+                        </div>
+                        <div class="admin-info">
+                            <p class="admin-name">Administrator</p>
+                            <p class="admin-role">MN Academy</p>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Top Bar -->
+                <div class="top-bar">
+                    <div class="page-title">
+                        <h2>Dashboard</h2>
+                        <p id="currentDateTime"></p>
+                    </div>
+                    <div class="top-bar-actions">
+                        <button class="notification-btn">
+                            <i class='bx bx-bell'></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <div class="top-bar-search">
+                            <i class='bx bx-search'></i>
+                            <input type="text" placeholder="Search...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Section -->
+                <div id="studentsSection" class="admin-section active">
+                    <div class="section-header">
+                        <h2>Student Management</h2>
+                        <button class="primary-btn" onclick="showAdminSection('addStudent')">
+                            <i class='bx bx-plus'></i>
+                            Add New Student
+                        </button>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <i class='bx bx-group'></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalStudents">0</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <i class='bx bx-calendar-check'></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="todayEvents">0</h3>
+                                <p>Today's Events</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                <i class='bx bx-video'></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalVideos">0</h3>
+                                <p>Videos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                <i class='bx bx-message'></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="unreadMessages">0</h3>
+                                <p>Messages</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Students Grid -->
+                    <div class="students-grid" id="studentsGrid"></div>
+                </div>
+
+                <!-- Add Student Section -->
+                <div id="addStudentSection" class="admin-section">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h2>Add New Student</h2>
+                            <p>Fill in the student details below</p>
+                        </div>
+                        
+                        <form id="addStudentForm" onsubmit="addStudent(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="studentName" placeholder="Enter student's full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="studentEmail" placeholder="student@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Class</label>
+                                    <select id="studentClass" required>
+                                        <option value="">Select Class</option>
+                                        <option value="Class 1">Class 1</option>
+                                        <option value="Class 2">Class 2</option>
+                                        <option value="Class 3">Class 3</option>
+                                        <option value="Class 4">Class 4</option>
+                                        <option value="Class 5">Class 5</option>
+                                        <option value="Class 6">Class 6</option>
+                                        <option value="Class 7">Class 7</option>
+                                        <option value="Class 8">Class 8</option>
+                                        <option value="Class 9">Class 9</option>
+                                        <option value="Class 10">Class 10</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Roll Number</label>
+                                    <input type="text" id="studentRoll" placeholder="Enter roll number" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Parent's Phone</label>
+                                    <input type="tel" id="parentPhone" placeholder="+880 1XXXXXXXXX" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date of Birth</label>
+                                    <input type="date" id="studentDob" required>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="secondary-btn" onclick="showAdminSection('students')">Cancel</button>
+                                <button type="submit" class="primary-btn">
+                                    <i class='bx bx-save'></i>
+                                    Create Student Profile
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Calendar Section -->
+                <div id="adminCalendarSection" class="admin-section">
+                    <div class="section-header">
+                        <h2>Academic Calendar</h2>
+                    </div>
+
+                    <div class="calendar-container">
+                        <div class="calendar-sidebar">
+                            <div class="event-form-card">
+                                <h3>Add New Event</h3>
+                                <form onsubmit="addCalendarEvent(event)">
+                                    <div class="form-group">
+                                        <input type="text" id="eventTitle" placeholder="Event Title" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <input type="date" id="eventDate" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="time" id="eventTime" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <select id="eventClass">
+                                            <option value="all">All Classes</option>
+                                            <option value="Class 1">Class 1</option>
+                                            <option value="Class 2">Class 2</option>
+                                            <option value="Class 3">Class 3</option>
+                                            <option value="Class 4">Class 4</option>
+                                            <option value="Class 5">Class 5</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <textarea id="eventDescription" placeholder="Event Description" rows="3"></textarea>
+                                    </div>
+                                    <button type="submit" class="primary-btn full-width">
+                                        <i class='bx bx-plus'></i>
+                                        Add to Calendar
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="upcoming-events-card">
+                                <h3>Upcoming Events</h3>
+                                <div id="upcomingEventsList" class="upcoming-events-list">
+                                    <!-- Events will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="calendar-main">
+                            <div id="adminCalendar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Videos Section -->
+                <div id="adminVideosSection" class="admin-section">
+                    <div class="section-header">
+                        <h2>Video Library</h2>
+                    </div>
+
+                    <div class="video-upload-card">
+                        <h3>Upload New Video</h3>
+                        <form onsubmit="uploadVideo(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" id="videoTitle" placeholder="Video Title" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="url" id="videoUrl" placeholder="YouTube / Video URL" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <select id="videoClass" required>
+                                        <option value="">Select Class</option>
+                                        <option value="all">All Classes</option>
+                                        <option value="Class 1">Class 1</option>
+                                        <option value="Class 2">Class 2</option>
+                                        <option value="Class 3">Class 3</option>
+                                        <option value="Class 4">Class 4</option>
+                                        <option value="Class 5">Class 5</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <select id="videoSubject">
+                                        <option value="">Select Subject</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Science">Science</option>
+                                        <option value="English">English</option>
+                                        <option value="Bengali">Bengali</option>
+                                        <option value="General Knowledge">General Knowledge</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="videoDescription" placeholder="Video Description" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="primary-btn">
+                                <i class='bx bx-upload'></i>
+                                Upload Video
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="video-filters">
+                        <button class="filter-btn active" onclick="filterVideos('all')">All</button>
+                        <button class="filter-btn" onclick="filterVideos('Class 1')">Class 1</button>
+                        <button class="filter-btn" onclick="filterVideos('Class 2')">Class 2</button>
+                        <button class="filter-btn" onclick="filterVideos('Class 3')">Class 3</button>
+                        <button class="filter-btn" onclick="filterVideos('Class 4')">Class 4</button>
+                        <button class="filter-btn" onclick="filterVideos('Class 5')">Class 5</button>
+                    </div>
+
+                    <div class="videos-grid" id="videoList"></div>
+                </div>
+
+                <!-- Messages Section -->
+                <div id="adminMessagesSection" class="admin-section">
+                    <div class="section-header">
+                        <h2>Message Center</h2>
+                    </div>
+
+                    <div class="messages-container">
+                        <div class="compose-message-card">
+                            <h3>Compose Message</h3>
+                            <form onsubmit="sendMessage(event)">
+                                <div class="form-group">
+                                    <select id="messageRecipient" required>
+                                        <option value="">Select Recipient</option>
+                                        <option value="all">All Students</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="messageSubject" placeholder="Subject" required>
+                                </div>
+                                <div class="form-group">
+                                    <textarea id="messageContent" placeholder="Type your message..." rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="primary-btn">
+                                    <i class='bx bx-send'></i>
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="sent-messages-card">
+                            <h3>Recent Messages</h3>
+                            <div id="sentMessagesList" class="messages-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Server Section -->
+                <div id="commonServerSection" class="admin-section">
+                    <div class="section-header">
+                        <h2>Common Server - Class Materials</h2>
+                    </div>
+
+                    <div class="material-upload-card">
+                        <h3>Upload Study Material</h3>
+                        <form onsubmit="uploadMaterial(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" id="materialTitle" placeholder="Material Title" required>
+                                </div>
+                                <div class="form-group">
+                                    <select id="materialClass" required>
+                                        <option value="">Select Class</option>
+                                        <option value="all">All Classes</option>
+                                        <option value="Class 1">Class 1</option>
+                                        <option value="Class 2">Class 2</option>
+                                        <option value="Class 3">Class 3</option>
+                                        <option value="Class 4">Class 4</option>
+                                        <option value="Class 5">Class 5</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <select id="materialType">
+                                        <option value="">Material Type</option>
+                                        <option value="Notes">Notes</option>
+                                        <option value="Assignment">Assignment</option>
+                                        <option value="Question Paper">Question Paper</option>
+                                        <option value="Solution">Solution</option>
+                                        <option value="Reference">Reference</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <input type="url" id="materialLink" placeholder="Material Link (Google Drive, etc.)">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="materialDescription" placeholder="Material Description" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="primary-btn">
+                                <i class='bx bx-cloud-upload'></i>
+                                Upload Material
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="materials-grid" id="materialsList"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="page">
+        <div class="student-dashboard">
+            <!-- Student Top Bar -->
+            <div class="student-top-bar">
+                <div class="student-brand">
+                    <div class="brand-icon">
+                        <i class='bx bxs-graduation'></i>
+                    </div>
+                    <div class="brand-text">
+                        <h2>MN Academy</h2>
+                        <p>Student Portal</p>
+                    </div>
+                </div>
+
+                <div class="student-profile">
+                    <div class="student-welcome">
+                        <p>Welcome back,</p>
+                        <h3 id="studentNameDisplay"></h3>
+                    </div>
+                    <div class="student-avatar">
+                        <i class='bx bx-user-circle'></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="student-content">
+                <!-- Student Sidebar -->
+                <div class="student-sidebar">
+                    <ul>
+                        <li class="active" onclick="showStudentSection('profile')">
+                            <i class='bx bx-user'></i>
+                            <span>Profile</span>
+                        </li>
+                        <li onclick="showStudentSection('calendar')">
+                            <i class='bx bx-calendar'></i>
+                            <span>Calendar</span>
+                        </li>
+                        <li onclick="showStudentSection('materials')">
+                            <i class='bx bx-book'></i>
+                            <span>Study Materials</span>
+                        </li>
+                        <li onclick="showStudentSection('videos')">
+                            <i class='bx bx-video'></i>
+                            <span>Video Lessons</span>
+                        </li>
+                        <li onclick="showStudentSection('messages')">
+                            <i class='bx bx-message'></i>
+                            <span>Messages</span>
+                            <span class="message-badge" id="studentMessageCount">0</span>
+                        </li>
+                        <li onclick="logout()">
+                            <i class='bx bx-log-out'></i>
+                            <span>Logout</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Student Main Content -->
+                <div class="student-main">
+                    <!-- Profile Section -->
+                    <div id="studentProfileSection" class="student-section active">
+                        <div class="profile-cover">
+                            <div class="profile-cover-bg"></div>
+                            <div class="profile-avatar-large">
+                                <i class='bx bxs-user-circle'></i>
+                            </div>
+                        </div>
+
+                        <div class="profile-details">
+                            <h2 id="studentProfileName"></h2>
+                            <p class="student-class" id="studentProfileClass"></p>
+
+                            <div class="profile-info-grid">
+                                <div class="profile-info-item">
+                                    <i class='bx bx-envelope'></i>
+                                    <div class="info-content">
+                                        <label>Email</label>
+                                        <p id="studentProfileEmail"></p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-info-item">
+                                    <i class='bx bx-id-card'></i>
+                                    <div class="info-content">
+                                        <label>Roll Number</label>
+                                        <p id="studentProfileRoll"></p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-info-item">
+                                    <i class='bx bx-phone'></i>
+                                    <div class="info-content">
+                                        <label>Parent's Contact</label>
+                                        <p id="studentProfilePhone"></p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-info-item">
+                                    <i class='bx bx-calendar'></i>
+                                    <div class="info-content">
+                                        <label>Date of Birth</label>
+                                        <p id="studentProfileDob"></p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-info-item full-width">
+                                    <i class='bx bx-link-alt'></i>
+                                    <div class="info-content">
+                                        <label>Access Link</label>
+                                        <div class="link-copy">
+                                            <p id="studentProfileLink"></p>
+                                            <button onclick="copyCurrentLink()" class="copy-btn">
+                                                <i class='bx bx-copy'></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Calendar Section -->
+                    <div id="studentCalendarSection" class="student-section">
+                        <h2>My Schedule</h2>
+                        <div class="student-calendar-container">
+                            <div id="studentCalendar"></div>
+                        </div>
+                        
+                        <div class="upcoming-events">
+                            <h3>Upcoming Events</h3>
+                            <div id="studentUpcomingEvents" class="events-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Student Materials Section -->
+                    <div id="studentMaterialsSection" class="student-section">
+                        <h2>Study Materials</h2>
+                        
+                        <div class="material-filters">
+                            <button class="filter-btn active" onclick="filterStudentMaterials('all')">All</button>
+                            <button class="filter-btn" onclick="filterStudentMaterials('Notes')">Notes</button>
+                            <button class="filter-btn" onclick="filterStudentMaterials('Assignment')">Assignments</button>
+                            <button class="filter-btn" onclick="filterStudentMaterials('Question Paper')">Question Papers</button>
+                        </div>
+
+                        <div class="materials-grid" id="studentMaterialsGrid"></div>
+                    </div>
+
+                    <!-- Student Videos Section -->
+                    <div id="studentVideosSection" class="student-section">
+                        <h2>Video Lessons</h2>
+                        
+                        <div class="video-categories">
+                            <button class="category-btn active" onclick="filterStudentVideos('all')">All</button>
+                            <button class="category-btn" onclick="filterStudentVideos('Mathematics')">Math</button>
+                            <button class="category-btn" onclick="filterStudentVideos('Science')">Science</button>
+                            <button class="category-btn" onclick="filterStudentVideos('English')">English</button>
+                            <button class="category-btn" onclick="filterStudentVideos('Bengali')">Bengali</button>
+                        </div>
+
+                        <div class="videos-grid" id="studentVideosGrid"></div>
+                    </div>
+
+                    <!-- Student Messages Section -->
+                    <div id="studentMessagesSection" class="student-section">
+                        <h2>Messages</h2>
+                        
+                        <div class="message-tabs">
+                            <button class="message-tab active" onclick="showMessageTab('inbox')">Inbox</button>
+                            <button class="message-tab" onclick="showMessageTab('unread')">Unread</button>
+                        </div>
+
+                        <div class="messages-list" id="studentMessagesList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+    <script src="app.js"></script>
+</body>
+</html>
